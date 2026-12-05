@@ -1,0 +1,45 @@
+# Build outputs
+.gradle/
+build/
+**/build/
+out/
+dist/
+
+# IDE and local machine files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local Android SDK configuration
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Android packages and build artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.odex
+*.vdex
+
+# Device dumps and proprietary firmware
+firmware/
+device-dumps/
+extracted-apks/
+extracted-framework/
+private-assets/
+
+# Local environment files
+.env
+.env.*
+!.env.example
