@@ -145,7 +145,6 @@ def collect_report(adb: str = "adb", serial: str | None = None,
         "collection_mode": "usb_adb_read_only",
         "adb_version": adb_version,
         "device": {
-            "adb_serial": selected_serial,
             "properties": properties,
             "display": {
                 "wm_size": display_size,
