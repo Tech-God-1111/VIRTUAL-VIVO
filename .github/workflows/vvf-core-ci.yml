@@ -1,0 +1,38 @@
+name: VVF Core CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vvf-core/**"
+      - "*.gradle.kts"
+      - "settings.gradle.kts"
+      - ".github/workflows/vvf-core-ci.yml"
+  pull_request:
+    paths:
+      - "vvf-core/**"
+      - "*.gradle.kts"
+      - "settings.gradle.kts"
+      - ".github/workflows/vvf-core-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Run VVF Core tests
+        run: gradle :vvf-core:test
