@@ -1,26 +1,35 @@
 # VVF Core
 
-The foundational API and data-model module for the Virtual Vivo Framework.
+**VVF Core 0.1.0** is the first executable module of the Virtual Vivo Framework.
 
-## Responsibilities
+## Implemented API
 
-- Public VVF API contracts
-- OS identity and version model
-- Virtual device profile
-- Feature registry and capability states
-- Shared configuration and API versioning
+- `VirtualVivoBuild` — Virtual Vivo identity and version constants.
+- `DeviceProfile` — immutable logical device profile, including Android API level.
+- `CapabilityStatus` — distinguishes native, VVF-implemented, simulated and unavailable capabilities.
+- `FeatureDescriptor` — immutable description of one registered capability.
+- `FeatureRegistry` — thread-safe registry with lookup, availability checks and immutable sorted snapshots.
 
-## Initial API candidates
+## Build and test
 
-- `VirtualVivoBuild` — Virtual Vivo identity and version information
-- `DeviceProfile` — logical device model and capability profile
-- `FeatureRegistry` — feature availability queries
-- `CapabilityStatus` — native, VVF implemented, simulated or unavailable
+Requires JDK 17 and Gradle 8.10.2 or newer.
 
-Names and signatures are provisional until the API design milestone.
+From the repository root:
 
-## Rules
+```powershell
+gradle :vvf-core:test
+```
+
+The GitHub Actions workflow at `.github/workflows/vvf-core-ci.yml` runs this test task on pushes and pull requests affecting VVF Core or build configuration.
+
+## API design rules
 
 - Do not define replacements inside reserved `android.*` namespaces.
 - Keep this module free of UI and application-specific dependencies.
 - Prefer deterministic, testable behavior.
+- Represent simulated and unavailable capabilities explicitly.
+- Keep device profiles descriptive; do not claim physical hardware that the runtime does not possess.
+
+## Next
+
+The next API milestone is a versioned device-profile configuration and a feature mapping based on verified Vivo launcher dependencies.
