@@ -1,13 +1,13 @@
-# Development tools
+# Tools
 
-Project scripts and utilities will live here.
+Development and analysis utilities for Virtual Vivo.
 
-Potential tools:
+## VVF Device Bridge
 
-- Vivo APK and manifest inventory
-- Framework API reference extraction
-- Compatibility reference reports
-- Resource inventory and asset metadata
-- Emulator setup and smoke-test helpers
+[`device-bridge/`](device-bridge/README.md) contains a PC-side Python tool that collects a minimal device profile from an explicitly authorized Android phone over USB ADB. It is deliberately read-only and does not install software or modify the connected phone.
 
-Tools should produce reproducible reports and must not attempt to bypass Android device security or extract protected partitions.
+Run its tests from the repository root:
+
+```powershell
+python -m unittest discover -s tools\device-bridge\tests -v
+```
