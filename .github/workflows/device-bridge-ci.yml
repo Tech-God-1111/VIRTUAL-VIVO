@@ -1,0 +1,24 @@
+name: VVF Device Bridge CI
+
+on:
+  push:
+    paths:
+      - "tools/device-bridge/**"
+      - ".github/workflows/device-bridge-ci.yml"
+  pull_request:
+    paths:
+      - "tools/device-bridge/**"
+      - ".github/workflows/device-bridge-ci.yml"
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run bridge unit tests
+        run: python -m unittest discover -s tools/device-bridge/tests -v
+      - name: Check Python syntax
+        run: python -m py_compile tools/device-bridge/vvf_device_bridge.py
